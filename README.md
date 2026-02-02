@@ -1,97 +1,152 @@
-# 🌍 Earth Data Explorer
+# Earth Data Explorer 🌍📊
 
-Earth Data Explorer is a scientific software project designed to explore, analyze, and visualize Earth system data provided by NASA.  
-The project focuses on transforming raw geophysical datasets into meaningful insights through computational analysis and visualization.
+## Project Overview
+Earth Data Explorer is a scientific data analysis project focused on exploring and analyzing Earth observation data provided by NASA. The project retrieves near-surface air temperature data from the NASA POWER API and performs a basic exploratory analysis to identify monthly average temperature patterns for a given geographic location.
 
-This repository is part of my academic development in **Computer Science with a focus on Scientific Computing and Data Analysis**.
-
----
-
-## 🔬 Scientific Motivation
-
-Understanding climate and environmental patterns requires access to reliable datasets and reproducible computational methods.  
-NASA provides high-quality open Earth observation data, but transforming these datasets into actionable knowledge requires:
-
-- data preprocessing
-- statistical aggregation
-- temporal analysis
-- clear visualization
-
-This project addresses these challenges by providing a simple yet extensible scientific analysis pipeline.
+This project was developed as an introductory scientific computing and data analysis pipeline using Python, with an emphasis on reproducibility, clarity, and scientific reasoning.
 
 ---
 
-## ❓ Research Question
+## Scientific Motivation
+Understanding seasonal variations in near-surface air temperature is fundamental in climate science and Earth system studies. Monthly average temperature analysis allows researchers to observe seasonal patterns, identify anomalies, and support broader climate-related investigations.
 
-> How does the monthly average surface temperature vary throughout the year for a given geographic location?
-
-This question can later be extended to:
-- comparisons between regions
-- long-term climate trends
-- correlation with solar radiation or other variables
+The goal of this project is to demonstrate how publicly available NASA Earth data can be programmatically accessed, processed, and analyzed using simple yet robust scientific methods.
 
 ---
 
-## 🛰️ Data Source
-
-- **NASA POWER Project**
-- Provider: NASA Langley Research Center (LaRC)
-- API: NASA POWER API
-- Variable used in the current version:
-  - `T2M` — Near-Surface Air Temperature at 2 meters (°C)
-
-The NASA POWER dataset is widely used in climate, renewable energy, and environmental research.
+## Research Question
+**How does the monthly average near-surface air temperature vary throughout the year for a specific geographic location?**
 
 ---
 
-## 🧪 Methodology
+## Data Source
+The data used in this project is obtained from the **NASA POWER (Prediction Of Worldwide Energy Resources) API**.
 
-1. **Data Acquisition**
-   - Daily temperature data is retrieved from the NASA POWER API for a given latitude and longitude.
+- Provider: NASA
+- Dataset: Near-Surface Air Temperature (T2M)
+- Temporal Resolution: Daily
+- Aggregation: Monthly averages
+- Data Access: REST API
+
+Official source: NASA POWER Project
+
+---
+
+## Methodology
+1. **Data Retrieval**
+   - Temperature data is fetched programmatically using HTTP requests to the NASA POWER API.
+   - The data is returned in JSON format.
 
 2. **Data Processing**
-   - Raw JSON data is converted into a structured pandas DataFrame.
-   - Dates are parsed and indexed as time series.
+   - Daily temperature values are converted into a structured pandas DataFrame.
+   - Dates are parsed and set as a time index.
 
-3. **Temporal Aggregation**
-   - Daily values are resampled to compute **monthly mean temperature**.
+3. **Analysis**
+   - Monthly mean temperatures are calculated using time-series resampling.
+   - Basic statistical aggregation is applied.
 
 4. **Visualization**
-   - Monthly averages are visualized using scientific plotting techniques.
+   - A line plot is generated to visualize monthly average temperature variation.
 
 ---
 
-## 🧠 Computational Stack
-
-- **Python 3.11**
-- Libraries:
-  - `requests` — API communication
-  - `pandas` — data manipulation and time-series analysis
-  - `numpy` — numerical operations
-  - `matplotlib` — scientific visualization
-
----
-
-## 📁 Project Structure
-
-earth-data-explorer/
+## Project Structure
+```
+earth-data-explorer
 │
 ├── src/
-│ ├── main.py # Entry point
-│ ├── nasa_client.py # NASA API client
-│ └── analysis.py # Scientific analysis and plotting
+│   ├── main.py            # Entry point of the application
+│   ├── nasa_client.py     # Handles NASA POWER API requests
+│   └── analysis.py        # Data processing and scientific analysis
 │
-├── notebooks/
-│ └── exploration.ipynb
-│
-└── README.md
+├── README.md
+├── requirements.txt
+└── .gitignore
+
+```
+
+---
+
+## Technologies Used
+- Python 3
+- requests
+- pandas
+- numpy
+- matplotlib
+- NASA POWER API
+
+---
+
+## How to Run the Project
+
+### 1. Clone the repository
+```bash
+git clone <repository-url>
+cd earth-data-explorer
+```
+2. Create a virtual environment
+```python -m venv .venv```
+
+3. Activate the virtual environment
+
+Windows
+```bash 
+.venv\Scripts\activate
+```
+Linux / macOS
+```bash 
+source .venv/bin/activate
+```
+
+4. Install dependencies
+```bash
+pip install -r requirements.txt
+```
+
+6. Run the analysis
+```bash
+python src/main.py
+```
 
 
 ---
 
-## ▶️ How to Run
+## Results
+The analysis produces a visualization of monthly average near-surface air temperature for the selected location. The results show a clear seasonal pattern, with temperature variations consistent with expected climatic behavior.
 
-1. Create and activate a virtual environment
-2. Install dependencies:
-   ```bash
-   pip install requests pandas numpy matplotlib
+This confirms that the data processing and aggregation pipeline is functioning correctly and that NASA POWER data can be effectively used for basic climate analysis.
+
+---
+
+## Limitations
+- The analysis is limited to a single variable (air temperature)
+- Only one geographic location is analyzed
+- Long-term climate trends and anomalies are not considered
+- No statistical significance testing is performed
+
+---
+
+## Future Work
+Possible extensions of this project include:
+- Comparing multiple geographic locations
+- Analyzing multiple years to observe long-term trends
+- Incorporating additional variables such as precipitation or solar radiation
+- Performing anomaly detection and variability analysis
+- Exporting results to CSV or scientific report formats
+
+---
+
+## Academic and Educational Context
+This project was developed for learning purposes in scientific programming and data analysis, with inspiration from Earth science research workflows commonly used in space and climate research institutions.
+
+---
+
+## Author
+**Luiz Henrique Pereira Caldas**  
+Computer Science Undergraduate Student  
+
+**Interest Areas**
+- Scientific Computing  
+- Data Analysis  
+- Earth Observation  
+- Space Research
