@@ -1,97 +1,92 @@
 # 🌍 Earth Data Explorer
 
-Earth Data Explorer is a scientific software project designed to explore, analyze, and visualize Earth system data provided by NASA.  
-The project focuses on transforming raw geophysical datasets into meaningful insights through computational analysis and visualization.
+Earth Data Explorer is a Python-based scientific data analysis tool that
+retrieves and analyzes climate data from NASA's POWER API. It computes
+monthly average temperatures, detects long-term trends, and visualizes
+the results with easy configurability from the command line.
 
-This repository is part of my academic development in **Computer Science with a focus on Scientific Computing and Data Analysis**.
+------------------------------------------------------------------------
 
----
+## 🧠 Key Features
 
-## 🔬 Scientific Motivation
+-   Fetches daily near-surface air temperature data from NASA POWER API\
+-   Aggregates daily data into monthly averages\
+-   Performs trend analysis using linear regression\
+-   Produces clear and informative visualizations\
+-   Accepts latitude, longitude, and time range via CLI
 
-Understanding climate and environmental patterns requires access to reliable datasets and reproducible computational methods.  
-NASA provides high-quality open Earth observation data, but transforming these datasets into actionable knowledge requires:
+------------------------------------------------------------------------
 
-- data preprocessing
-- statistical aggregation
-- temporal analysis
-- clear visualization
+## 🚀 Motivation
 
-This project addresses these challenges by providing a simple yet extensible scientific analysis pipeline.
+Understanding climate patterns requires reliable data and tools that can
+process it efficiently. This project provides a reproducible way to
+fetch, analyze, and visualize NASA climate data --- ideal for learning
+scientific computing and data analysis.
 
----
-
-## ❓ Research Question
-
-> How does the monthly average surface temperature vary throughout the year for a given geographic location?
-
-This question can later be extended to:
-- comparisons between regions
-- long-term climate trends
-- correlation with solar radiation or other variables
-
----
-
-## 🛰️ Data Source
-
-- **NASA POWER Project**
-- Provider: NASA Langley Research Center (LaRC)
-- API: NASA POWER API
-- Variable used in the current version:
-  - `T2M` — Near-Surface Air Temperature at 2 meters (°C)
-
-The NASA POWER dataset is widely used in climate, renewable energy, and environmental research.
-
----
-
-## 🧪 Methodology
-
-1. **Data Acquisition**
-   - Daily temperature data is retrieved from the NASA POWER API for a given latitude and longitude.
-
-2. **Data Processing**
-   - Raw JSON data is converted into a structured pandas DataFrame.
-   - Dates are parsed and indexed as time series.
-
-3. **Temporal Aggregation**
-   - Daily values are resampled to compute **monthly mean temperature**.
-
-4. **Visualization**
-   - Monthly averages are visualized using scientific plotting techniques.
-
----
-
-## 🧠 Computational Stack
-
-- **Python 3.11**
-- Libraries:
-  - `requests` — API communication
-  - `pandas` — data manipulation and time-series analysis
-  - `numpy` — numerical operations
-  - `matplotlib` — scientific visualization
-
----
+------------------------------------------------------------------------
 
 ## 📁 Project Structure
 
-earth-data-explorer/
-│
-├── src/
-│ ├── main.py # Entry point
-│ ├── nasa_client.py # NASA API client
-│ └── analysis.py # Scientific analysis and plotting
-│
-├── notebooks/
-│ └── exploration.ipynb
-│
-└── README.md
+earth-data-explorer/ 
 
+├── src/ │ 
 
----
+├── main.py │ 
 
-## ▶️ How to Run
+├── nasa_client.py 
 
-1. Create and activate a virtual environment
-2. Install dependencies:
-   ```bash
-   pip install requests pandas numpy matplotlib
+│ └── analysis.py 
+
+├── .gitignore 
+
+├── README.md 
+
+├── requirements.txt 
+
+└──LICENSE
+
+------------------------------------------------------------------------
+
+## 🛠️ Technologies
+
+-   Python 3
+-   requests
+-   pandas
+-   matplotlib
+-   argparse
+
+------------------------------------------------------------------------
+
+## 💻 Installation
+
+Clone the repository:
+
+git clone https://github.com/LuizHpCaldas/earth-data-explorer.git cd
+earth-data-explorer
+
+Create and activate a virtual environment, then install dependencies:
+
+pip install -r requirements.txt
+
+------------------------------------------------------------------------
+
+## ▶️ Usage
+
+Example:
+
+python src/main.py --lat -23.55 --lon -46.63 --start 2019 --end 2023
+
+------------------------------------------------------------------------
+
+## 📊 Output
+
+-   Monthly average temperature table
+-   Trend visualization
+-   Scientific interpretation printed in terminal
+
+------------------------------------------------------------------------
+
+## 📄 License
+
+MIT License
